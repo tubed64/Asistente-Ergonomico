@@ -19,7 +19,15 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-## Uso
+## Uso con interfaz (sin terminal)
+
+Doble clic en `iniciar.bat` (busca `.venv` en esta carpeta o en la de
+arriba). Tambien: `python gui.py`. La ventana tiene tres pestañas:
+Monitoreo (iniciar con participante, modo y camara), Sesiones (crear,
+editar, eliminar) y Resultados (metricas, comparacion y exportar CSV).
+Si algo falla, el detalle queda en `errores_gui.log`.
+
+## Uso desde la terminal
 
 ```bash
 # Fase CON alertas (modo por defecto)
@@ -44,6 +52,8 @@ python -m unittest -v                  # pruebas unitarias (no necesitan cámara
 
 | Archivo | Rol |
 |---|---|
+| `gui.py` | Interfaz de escritorio (Tkinter): monitoreo, CRUD, resultados |
+| `iniciar.bat` | Lanzador de doble clic para Windows |
 | `main.py` | Controlador: ciclo de captura, teclas, coordina todo |
 | `vista.py` | Vista: HUD, alerta grande, FPS, mensajes |
 | `evaluador.py` | Modelo: calibración, umbral del 20 %, temporizador de 5 s |

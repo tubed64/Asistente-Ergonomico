@@ -6,6 +6,7 @@ from medicion import (
     OJO_DER,
     OJO_IZQ,
     medir,
+    medir_detalle,
 )
 
 
@@ -41,6 +42,15 @@ class PruebasMedicion(unittest.TestCase):
         derecho = medir(landmarks(0.40, 0.70, 0.4, 0.6))
         encorvado = medir(landmarks(0.50, 0.70, 0.4, 0.6))
         self.assertLess(encorvado, derecho)
+
+    def test_detalle_escala_cara(self):
+        # ojos separados 0.1, hombros 0.2 -> 0.5
+        d = medir_detalle(landmarks(0.4, 0.7, 0.4, 0.6))
+        self.assertAlmostEqual(d["escala_cara"], 0.5)
+        self.assertAlmostEqual(d["vertical"], 1.5)
+
+    def test_detalle_sin_deteccion(self):
+        self.assertIsNone(medir_detalle([Punto(), Punto()]))
 
     def test_visibilidad_baja(self):
         puntos = landmarks(0.4, 0.7, 0.4, 0.6, visibilidad=0.3)

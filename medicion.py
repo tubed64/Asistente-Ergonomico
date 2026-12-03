@@ -9,6 +9,21 @@ HOMBRO_IZQ, HOMBRO_DER = 11, 12
 MIN_VISIBILIDAD = 0.5
 
 
+def medir_detalle(landmarks, min_visibilidad=MIN_VISIBILIDAD):
+    """Medidas auxiliares para depurar (no afectan a la alerta).
+
+    Devuelve un dict con la medida vertical actual y la 'escala_cara'
+    (distancia entre ojos / ancho de hombros), que sube cuando la cabeza
+    se acerca a la camara. None si algun punto no es confiable.
+    """
+    vertical = medir(landmarks, min_visibilidad)
+    if vertical is None:
+        return None
+    ancho = abs(landmarks[HOMBRO_IZQ].x - landmarks[HOMBRO_DER].x)
+    ojos = abs(landmarks[OJO_IZQ].x - landmarks[OJO_DER].x)
+    return {"vertical": vertical, "escala_cara": ojos / ancho}
+
+
 def medir(landmarks, min_visibilidad=MIN_VISIBILIDAD):
     """Distancia vertical ojos-hombros dividida entre el ancho de hombros.
 

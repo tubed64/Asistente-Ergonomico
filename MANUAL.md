@@ -14,6 +14,12 @@ roja. Registra cada episodio en una base de datos local.
 - Instalación: ver `README.md`.
 
 ### 1.3 Usar el programa
+Con interfaz: doble clic en `iniciar.bat`, llena Participante y Modo en la
+pestaña Monitoreo y presiona "Iniciar monitoreo". Las pestañas Sesiones y
+Resultados reemplazan a `gestor_datos.py` y `reporte.py`. Los pasos 2 a 4
+son iguales.
+
+Desde la terminal:
 1. Ejecuta `python main.py --participante TU_NOMBRE --modo intervencion`.
 2. Siéntate derecho, como te recomendaría un fisioterapeuta, y presiona `c`.
    Verás el mensaje "Calibracion guardada". Puedes recalibrar cuando
@@ -71,6 +77,9 @@ organiza con el patrón MVC:
 
 - **Modelo:** `evaluador.py`, `medicion.py`, `registro_db.py`, `metricas.py`.
 - **Vista:** `vista.py`.
+- **Interfaz de escritorio:** `gui.py` (Tkinter) solo arma argumentos y
+  llama a `main.main`, `registro_db` y `reporte`; no duplica lógica. Oculta
+  su ventana mientras corre el ciclo de OpenCV y la restaura al salir.
 - **Controlador:** `main.py` (captura con OpenCV, inferencia con MediaPipe
   como servicio, teclado, y coordinación).
 
@@ -146,3 +155,4 @@ episodio abierto al cerrar la sesión se cierra al momento de `fin`.
 | HU-03 Log automático | `registro_db.py` | `test_registro.py` |
 | CRUD completo (semana 10) | `registro_db.py`, `gestor_datos.py` | `test_registro.py`, `test_reporte.py::PruebasGestor` |
 | Instrumentación de métricas | `metricas.py`, `reporte.py` | `test_metricas.py`, `test_reporte.py` |
+| Interfaz gráfica | `gui.py`, `iniciar.bat` | `test_gui.py` (se omite sin Tkinter o sin pantalla) |
